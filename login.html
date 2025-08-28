@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in - YouTube</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <style>
+    :root{
+      --bg:#f5f5f7;
+      --card:#fff;
+      --accent:#ff0000; /* youtube red */
+      --muted:#6b7280;
+      --input:#f3f4f6;
+      --radius:12px;
+      --max-width:420px;
+      --shadow: 0 6px 20px rgba(20,20,30,0.08);
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(255,0,0,0.04), transparent 4%),
+        linear-gradient(180deg, var(--bg), #fff 60%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .page {
+      /* min-height:100vh; */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 16px;
+      gap:28px;
+      
+    }
+
+    /* Left / brand column */
+    .brand {
+      display:none; /* hidden on small screens */
+      max-width:360px;
+      color:var(--muted);
+      text-align:left;
+      line-height:1.45;
+    }
+    .brand .logo {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .yt-badge {
+      width:48px;
+      height:32px;
+      background:var(--accent);
+      border-radius:6px;
+      display:inline-grid;
+      place-items:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+      box-shadow: 0 4px 16px rgba(255,0,0,0.12);
+    }
+    .brand h1{
+      margin:0 0 8px 0;
+      font-size:20px;
+      font-weight:700;
+      color:#0f172a;
+    }
+    .brand p{ margin:0; color:var(--muted); }
+
+    /* Card */
+    .card {
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px 26px;
+      box-sizing:border-box;
+    }
+
+    .card header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .card header .title {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .small-logo {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .small-logo .yt-badge{ width:36px; height:24px; font-size:14px; border-radius:5px; }
+    .card h2{ margin:0; font-size:18px; font-weight:500; color:#111827; }
+    .card p.lead { margin:6px 0 0 0; color:var(--muted); font-size:13px; }
+
+    /* form */
+    form { margin-top:6px }
+    .field { margin-bottom:14px; }
+    label{ display:block; font-size:13px; color:var(--muted); margin-bottom:8px; }
+    input[type="email"], input[type="password"]{
+      width:100%;
+      padding:12px 12px;
+      border-radius:10px;
+      border:1px solid #e6e7eb;
+      background:var(--input);
+      outline:none;
+      font-size:15px;
+      box-sizing:border-box;
+    }
+    input:focus { box-shadow:0 0 0 4px rgba(255,0,0,0.06); border-color:rgba(255,0,0,0.35) }
+
+    .row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:8px;
+    }
+
+    .btn {
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:10px 14px;
+      font-weight:500;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .btn.secondary {
+      background:transparent;
+      color:#111827;
+      border:1px solid #e6e7eb;
+      box-shadow:none;
+    }
+
+    .helper {
+      font-size:13px;
+      color:var(--muted);
+      display:flex;
+      gap:6px;
+      align-items:center;
+    }
+    .links {
+      margin-top:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:13px;
+    }
+    a { color:var(--accent); text-decoration:none; font-weight:500; }
+    a.muted { color:var(--muted); font-weight:400; }
+
+    .divider {
+      height:1px;
+      background:#f1f2f4;
+      margin:18px 0;
+      border-radius:2px;
+    }
+
+    .alt {
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* small tweaks for password row */
+    .password-row {
+      position:relative;
+      display:flex;
+      gap:10px;
+    }
+    .toggle-visibility {
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      background:transparent;
+      border:none;
+      cursor:pointer;
+      font-size:13px;
+      color:var(--muted);
+      padding:6px;
+    }
+
+    footer.small {
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* responsive */
+    @media(min-width:980px){
+      .page{ align-items:center; gap:40px; padding:72px; }
+      .brand{ display:block; }
+      .card{ padding:36px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" role="main">
+    <!-- <aside class="brand" aria-hidden="true">
+      <div class="logo">
+        <div class="yt-badge">YT</div>
+        <div>
+          <strong style="font-size:16px;display:block">YouTube</strong>
+          <small style="color:var(--muted);font-size:13px">Enjoy music, shows, and creators — all in one place.</small>
+        </div>
+      </div>
+
+      <h1>Sign in to continue</h1>
+      <p>Access your subscriptions, playlists, and personalized recommendations. Signing in lets YouTube remember your preferences across devices.</p>
+    </aside> -->
+
+    <section class="card" aria-labelledby="signin-title">
+      <header>
+        <div class="title">
+          <div class="small-logo">
+            <div class="yt-badge">YT</div>
+          </div>
+          <div>
+            <h2 id="signin-title">Sign in</h2>
+            <p class="lead">to continue to YouTube</p>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--muted)">New here? <a href="#" aria-label="Create account">Create account</a></div>
+      </header>
+
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="email">Email or phone</label>
+          <input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" required aria-required="true" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-row">
+            <input id="password" name="password" type="password" placeholder="Enter your password" minlength="6" required aria-required="true" />
+            <button type="button" class="toggle-visibility" aria-label="Toggle password visibility" title="Show / hide password">Show</button>
+          </div>
+          <div style="margin-top:8px; font-size:12px; color:var(--muted)">Make sure it’s at least 6 characters.</div>
+        </div>
+
+        <div class="row" style="margin-top:18px;">
+          <div class="helper">
+            <input id="remember" name="remember" type="checkbox" style="width:16px;height:16px;margin-right:8px;" />
+            <label for="remember" style="margin:0;font-size:13px;color:var(--muted)">Remember me</label>
+          </div>
+          <div style="font-size:13px"><a href="#" class="muted">Forgot password?</a></div>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:18px;">
+          <button type="submit" class="btn" id="btnSignIn"><a class="btn" id="btnSignIn" href="/index.html">Next</a></button>
+          <button type="button" class="btn secondary" id="btnGuest" title="Use without signing in">Use without account</button>
+        </div>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <!-- <div class="alt">
+          <div>One account. All of YouTube.</div>
+        </div> -->
+
+        <footer class="small" aria-hidden="true">
+          <span>Privacy</span>
+          <!-- <span>&middot;</span> -->
+          <span>Terms</span>
+          <span>&middot;</span>
+          <span>Help</span>
+        </footer>
+      </form>
+    </section>
+  </main>
+
+
+</body>
+</html>
